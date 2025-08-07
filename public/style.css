@@ -1,0 +1,40 @@
+body {
+            background-color: #f4f6f9;
+            font-family: 'Arial', sans-serif;
+        }
+        .joke-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .joke-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .joke-card:hover {
+            transform: scale(1.02);
+        }
+        .btn-primary {
+            background-color: #6a11cb;
+            border-color: #6a11cb;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #5a09ab;
+            transform: translateY(-3px);
+        }
+        .category-selector {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        #addFavorite{
+
+             background-color: #FF8040;
+            border-color: #FF8040;
+            transition: all 0.3s ease;
+
+            
+        }

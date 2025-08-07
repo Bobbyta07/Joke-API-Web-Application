@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke Hub - Your Daily Dose of Laughter</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+     <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <h1 class="h3 mb-0">Joke Hub 😂</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="favoritesLink">Favorites</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="aboutLink">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container joke-container text-center">
+        <!-- Tagline -->
+        <div class="mb-5">
+            <h2 class="display-6 text-dark mb-3">Your Daily Dose of Laughter</h2>
+            <p class="lead text-muted">Discover hilarious jokes at the click of a button!</p>
+        </div>
+
+        <!-- Category Selector -->
+       <form method="post">  
+        <div class="mb-4 category-selector">
+
+            <select class="form-select" id="jokeCategory" name="Category">
+                <option value="Any" selected>Select Joke Category</option>
+                <option value="Programming">Programming</option>
+                <option value="Misc">Miscellaneous</option>
+                <option value="Dark">Dark Humor</option>
+                <option value="Pun">Pun</option>
+                <option value="Spooky">Spooky</option>
+                <option value="Christmas">Christmas</option>
+            </select>
+        </div>
+
+        <!-- Joke Display Area -->
+        <div class="joke-card p-4 mb-4" id="jokeDisplay">
+
+            <% if (locals.content) {%>
+
+                 <p class="lead" id="jokeText"><%= content.setup %></p>
+
+                
+                 <p class="lead" id="jokeText"><%= content.delivery %></p>
+
+                <% } else if(locals.issue) { %> 
+
+                    <%= issue %>
+
+            <% } else { %>
+
+            <p class="lead" id="jokeText">Click "Get a Joke" to start laughing!</p>
+
+            <% } %>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex justify-content-center gap-3">
+            <button type="submit" class="btn btn-primary" id="getJokeBtn" formaction="/getjoke">Get Joke</button>
+             <button type="submit" class="btn btn-primary" id="addFavorite">Add Favorites</button>
+            </div>
+
+            </form>
+
+
+</body>
+
+
+</html>
