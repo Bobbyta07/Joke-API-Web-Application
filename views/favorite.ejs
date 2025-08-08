@@ -122,10 +122,10 @@
               <span class="category-badge"><%= item.category %></span>
             </div>
 
-            <form action="post">
+            <form method="post">
 
               <input type="hidden" name="jokeIndex" value="<%= index %>" >
-            <button class="btn-remove" title="Remove from favorites" type="submit" formaction="">
+            <button class="btn-remove" title="Remove from favorites" type="submit" formaction=<%=`/deleteJoke/${index}`  %>>
               <i class="fas fa-trash"></i>
             </button>
 

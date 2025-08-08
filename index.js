@@ -111,8 +111,21 @@ app.post("/addfavorite", async (req, res) =>{
 
 app.post("/deleteJoke/:jokeIndex", (req, res) => {
 
+    var jokeIndex = parseInt(req.body.jokeIndex);
 
-    console.log(req.body);
+    console.log((jokeIndex >= 0 && jokeIndex < jokes.length));
+
+
+    if (jokeIndex >= 0 && jokeIndex < jokes.length){
+
+        favoriteJokes.splice(jokeIndex, 1);
+        res.redirect("/favorite");
+
+    } else {
+
+        res.status(404).send('Joke not found');
+    }
+
 
 
 
