@@ -11,6 +11,8 @@ const params = [
     "type=twopart",
 ];
 
+const favoriteJokes = [];
+
 // middleware
 
 app.use(bodyParser.urlencoded({extended:true}));
@@ -55,7 +57,25 @@ app.post("/getjoke", async (req, res) => {
 
     }
 
+    });
+
+
+// route for favorite ejs
+
+app.get("/favorite", (req, res) => {
+
+
+    res.render("favorite.ejs");
 });
+
+app.post("/addfavorite", (req, res) =>{
+
+    console.log("test")
+
+
+});
+
+
 
 
 
