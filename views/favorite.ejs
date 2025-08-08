@@ -110,38 +110,45 @@
         <h2 class="mb-4 text-center">Your Favorite Jokes</h2>
 
         <!-- Example of favorite joke -->
+
+        <% if (locals.content.length !== 0 && locals.content && locals.content !== undefined) { %>
+
+          <% content.forEach( (item, index)=>{  %>
         <div class="favorite-joke-card">
           <div class="joke-actions">
             <div>
-              <p class="mb-1">Why don’t skeletons fight each other?</p>
-              <span class="category-badge">Puns</span>
+              <p class="mb-1"><%= item.setup %></p>
+              <p class="mb-1"><%= item.delivery %></p>
+              <span class="category-badge"><%= item.category %></span>
             </div>
-            <button class="btn-remove" title="Remove from favorites">
+
+            <form action="post">
+
+              <input type="hidden" name="jokeIndex" value="<%= index %>" >
+            <button class="btn-remove" title="Remove from favorites" type="submit" formaction="">
               <i class="fas fa-trash"></i>
             </button>
+
+            </form>
           </div>
         </div>
 
-        <div class="favorite-joke-card">
-          <div class="joke-actions">
-            <div>
-              <p class="mb-1">I'm reading a book on anti-gravity. It's impossible to put down!</p>
-              <span class="category-badge">Dad Jokes</span>
-            </div>
-            <button class="btn-remove">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
-        </div>
+        <%  }) %>
 
-        <!-- Uncomment this div if the favorites list is empty -->
-        <!--
+        <% } else {%>
+
+        
+
+    
         <div class="empty-state">
           <i class="far fa-laugh-squint fa-3x mb-3"></i>
           <h4>No favorite jokes yet!</h4>
           <p class="text-muted">Go back and add some jokes to your list.</p>
         </div>
-        -->
+
+        <% } %>
+
+        
 
       </div>
     </div>

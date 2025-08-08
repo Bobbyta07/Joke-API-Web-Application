@@ -6,12 +6,14 @@ const app = express();
 const port = 3000;
 const baseURL = "https://v2.jokeapi.dev";
 var categories = [];
+
 const params = [
     "amount=5",
     "type=twopart",
 ];
 
-const favoriteJokes = [];
+var favoriteJokes = [];
+var jokes = [];
 
 // middleware
 
@@ -32,7 +34,6 @@ app.get("/", async (req, res) => {
 
 app.post("/getjoke", async (req, res) => {
 
-    console.log(req.body);
 
 
      try {
@@ -40,6 +41,7 @@ app.post("/getjoke", async (req, res) => {
         const response = await axios.get(`${baseURL}/joke/${req.body.Category}?${params.join("&")}`);
 
         var result = response.data.jokes[Math.floor(Math.random() * response.data.jokes.length)]
+        jokes.push(result);
 
         res.render("index.ejs", {content:result});
 
@@ -65,12 +67,55 @@ app.post("/getjoke", async (req, res) => {
 app.get("/favorite", (req, res) => {
 
 
-    res.render("favorite.ejs");
+
+
+    res.render("favorite.ejs", {content:favoriteJokes.reverse()});
 });
 
-app.post("/addfavorite", (req, res) =>{
+app.post("/addfavorite", async (req, res) =>{
 
-    console.log("test")
+    console.log(jokes.length)
+
+    if (jokes.length > 0) {
+
+        if (favoriteJokes.length !== jokes.length){
+
+         favoriteJokes.push(jokes[jokes.length-1]);
+
+
+         }
+
+
+
+         res.redirect("/");
+
+
+
+    } else {
+
+         res.redirect("/");
+
+
+    }
+
+   
+    
+
+
+   
+
+    
+
+});
+
+
+app.post("/deleteJoke/:jokeIndex", (req, res) => {
+
+
+    console.log(req.body);
+
+
+
 
 
 });
