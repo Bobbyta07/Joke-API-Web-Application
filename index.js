@@ -12,7 +12,7 @@ const params = [
     "type=twopart",
 ];
 
-var favoriteJokes = [];
+var favoriteJokes = []
 var jokes = [];
 
 // middleware
@@ -66,10 +66,25 @@ app.post("/getjoke", async (req, res) => {
 
 app.get("/favorite", (req, res) => {
 
+    const page = parseInt(req.query.page) || 1;
+    const limit = 5; 
+
+    
+    const startIndex = (page - 1) * limit;
+    const endIndex = page * limit;
+
+    const paginatedFavorites = favoriteJokes.slice(startIndex, endIndex)
+
+    console.log(paginatedFavorites);
+    
 
 
-
-    res.render("favorite.ejs", {content:favoriteJokes.reverse()});
+    res.render("favorite.ejs", {
+        // content:favoriteJokes.reverse(),
+        content: paginatedFavorites.reverse(),
+        currentPage: page,
+        totalPages: Math.ceil(favoriteJokes.length / limit)
+    });
 });
 
 app.post("/addfavorite", async (req, res) =>{
